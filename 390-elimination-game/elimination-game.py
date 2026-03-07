@@ -1,17 +1,7 @@
 class Solution:
     def lastRemaining(self, n: int) -> int:
         
-        head = 1
-        step = 1
-        remaining = n
-        left = True
+        if n == 1:
+            return 1
 
-        while remaining > 1:
-            if left or remaining % 2 == 1:
-                head += step
-
-            remaining //= 2
-            step *= 2
-            left = not left
-
-        return head
+        return 2 * ((n//2) + 1 - self.lastRemaining(n//2))
