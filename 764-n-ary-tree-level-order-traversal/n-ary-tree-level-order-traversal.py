@@ -8,19 +8,22 @@ class Node:
 
 class Solution:
     def levelOrder(self, root: 'Node') -> List[List[int]]:
-        if not root:
-            return []
         res = []
-        q = deque([root])
+        q = collections.deque()
+        q.append(root)
+
         while q:
-            level_size = len(q)
-            level_vals = []
-            for _ in range(level_size):
+            level = []
+
+            for i in range(len(q)):
                 node = q.popleft()
-                level_vals.append(node.val)
-                
-                for ch in node.children:
-                    q.append(ch)
-            res.append(level_vals)
-        return res
+                if node:
+                    level.append(node.val)
+                    for child in node.children:
+                        q.append(child)
+
+            if level:
+                res.append(level)
+
+        return res 
         
