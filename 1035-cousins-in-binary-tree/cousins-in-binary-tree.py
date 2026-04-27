@@ -8,13 +8,13 @@ class Solution:
     def isCousins(self, root: Optional[TreeNode], x: int, y: int) -> bool:
 
         x_info = y_info = None
-
         def dfs(node, parent, depth):
+
             nonlocal x_info, y_info
 
             if not node:
-                return 
-            
+                return
+
             if node.val == x:
                 x_info = (parent, depth)
 
@@ -26,10 +26,4 @@ class Solution:
 
         dfs(root, None, 0)
 
-        return x_info[1] == y_info[1] and x_info[0] != y_info[0]
-
-            
-
-
-
-            
+        return x_info[0] != y_info[0] and x_info[1] == y_info[1]
