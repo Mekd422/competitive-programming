@@ -7,36 +7,29 @@
 class Solution:
     def isCousins(self, root: Optional[TreeNode], x: int, y: int) -> bool:
 
-        queue = deque([root])
+        x_info = y_info = None
 
-        while queue:
-            size = len(queue)
-            x_found = y_found = False
+        def dfs(node, parent, depth):
+            nonlocal x_info, y_info
 
-            for _ in range(size):
-                node = queue.popleft()
+            if not node:
+                return 
+            
+            if node.val == x:
+                x_info = (parent, depth)
 
-                if node.val == x:
-                    x_found = True
+            elif node.val == y:
+                y_info = (parent, depth)
 
-                if node.val == y:
-                    y_found = True
+            dfs(node.left, node, depth + 1)
+            dfs(node.right, node, depth + 1)
 
-                if node.left and node.right:
-                    if(node.left.val == x and node.right.val == y) or (node.left.val == y and node.right.val == x):
-                        return False
+        dfs(root, None, 0)
 
-                if node.left:
-                    queue.append(node.left)
+        return x_info[1] == y_info[1] and x_info[0] != y_info[0]
 
-                if node.right:
-                    queue.append(node.right)
+            
 
-            if x_found and y_found:
-                return True
 
-            if y_found or x_found:
-                return False
 
-        return False
-        
+            
